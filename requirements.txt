@@ -1,0 +1,50 @@
+# --- Core (required) ---
+# All versions below were checked together for real dependency conflicts
+# (pip install + `pip check`) and against streamlit 1.47.1's own
+# constraints (numpy<3, pandas<3, etc). Pinned rather than ">=" so a
+# fresh install doesn't silently pull in a newer major version that
+# breaks compatibility, the way the old ">=" pins did.
+#
+# IMPORTANT: streamlit 1.47.1 requires Python 3.9 or newer (it will
+# refuse to install at all on Python 3.8, which is EOL upstream).
+# transformers/torch below need Python 3.9+ too, and their *latest*
+# releases have moved to Python 3.10+. If you are still on Python 3.8,
+# upgrade the interpreter first (3.10 or 3.11 recommended) -- no
+# combination of package versions can make streamlit 1.47.1 run on 3.8.
+streamlit==1.47.1
+streamlit-autorefresh==1.0.1
+kiteconnect==5.0.1
+plotly==5.24.1
+pandas==2.2.3
+numpy==1.26.4
+yfinance==0.2.65
+textblob==0.18.0.post0
+feedparser==6.0.11
+requests==2.32.3
+python-dateutil==2.9.0.post0
+scipy==1.13.1
+pytz==2024.2
+matplotlib==3.8.4
+scikit-learn==1.4.2
+
+# --- OPTIONAL: ML news sentiment (FinBERT via Hugging Face transformers) ---
+# Heavy dependency (several hundred MB + a one-time model download from
+# Hugging Face Hub on first use, requiring internet access). Without these,
+# the app runs perfectly fine and automatically falls back to TextBlob-based
+# lexicon sentiment for news, clearly labeled as such in the UI.
+#
+# These three versions are pinned together deliberately: newer
+# huggingface-hub releases removed APIs that older transformers versions
+# still import (e.g. `cached_download`), which is the most common cause
+# of "hugging face" import errors -- pip happily installs a too-new
+# huggingface-hub as a sub-dependency unless it's pinned here too.
+#
+# Install with:
+#   pip install transformers==4.44.2 torch==2.3.1 huggingface-hub==0.24.6
+# For a much smaller CPU-only torch build instead (recommended unless you
+# have an NVIDIA GPU set up for CUDA):
+#   pip install torch==2.3.1 --index-url https://download.pytorch.org/whl/cpu
+#   pip install transformers==4.44.2 huggingface-hub==0.24.6
+# transformers==4.44.2
+# torch==2.3.1
+# huggingface-hub==0.24.6

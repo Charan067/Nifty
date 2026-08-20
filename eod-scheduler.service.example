@@ -1,0 +1,14 @@
+[Unit]
+Description=Nifty/Sensex paper trading EOD P&L scheduler
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/nifty_analyzer
+Environment=PAPER_TRADING_DB_PATH=/opt/nifty_analyzer/data/paper_trading.db
+ExecStart=/opt/nifty_analyzer/.venv/bin/python server_scheduler.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
